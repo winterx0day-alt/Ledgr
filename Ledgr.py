@@ -9,21 +9,23 @@ st.set_page_config(
     layout="centered"  
 )
 
-# จัดการซ่อนแผงควบคุม, ฟุตเตอร์, ปุ่ม และโลโก้ "Made with Streamlit" ออกทั้งหมดเพื่อความคลีนบนมือถือ
+# คาถา CSS ชุดใหญ่: ลบทุกอย่างที่เป็นของ Streamlit ออกให้เกลี้ยงหน้าจอ 
 st.markdown("""
     <style>
-    /* ซ่อนแผงควบคุมหลัก เมนู และฟุตเตอร์ของ Streamlit แบบเบ็ดเสร็จ */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    header {visibility: hidden;}
+    /* 1. ซ่อน Element พื้นฐานทั้งหมด */
+    #MainMenu {visibility: hidden !important;}
+    footer {visibility: hidden !important; display: none !important;}
+    header {visibility: hidden !important; display: none !important;}
     
-    /* สั่งซ่อนปุ่มและโลโก้ Streamlit ที่ชอบโผล่มาตรงมุมขวาล่างหรือส่วนท้ายบนมือถือ */
+    /* 2. ดักซ่อนคลาสกล่องเครื่องมือ, โลโก้ และปุ่มรายงานบั๊กของ Streamlit ทุกเวอร์ชัน */
     div[data-testid="stToolbar"] {display: none !important;}
     div[data-testid="stDecoration"] {display: none !important;}
     div[data-testid="stStatusWidget"] {display: none !important;}
-    #styled-link-icon {display: none !important;}
+    div[data-testid="stFooter"] {display: none !important; visibility: hidden !important;}
+    div[class^="st-emotion-cache"] footer {display: none !important;}
+    .viewerBadge_container__1QSob {display: none !important;}
     
-    /* ปรับแต่ง Container หลักไม่ให้มีระยะขอบที่กว้างเกินไปบนจอมือถือ */
+    /* 3. จัดการระยะขอบของ Container หลักให้ชิดขอบพอดี */
     [data-testid="stAppViewContainer"] {
         padding: 0px !important;
         background: linear-gradient(135deg, #f0f4ff 0%, #e6eefc 100%) !important;
@@ -31,11 +33,19 @@ st.markdown("""
     [data-testid="stMainBlockContainer"] {
         max-width: 100% !important;
         margin: 0 auto !important;
-        padding: 0px !important; /* ลบ padding ออกเพื่อให้ iframe ชิดขอบจอพอดี */
+        padding: 0px !important;
     }
+    
+    /* 4. ลบ padding และ margin ของ element ชั้นในเพื่อไม่ให้เหลือพื้นที่ว่างให้โลโก้โผล่ */
+    [data-testid="stVerticalBlock"] {
+        gap: 0rem !important;
+        padding: 0px !important;
+    }
+    
     iframe {
         border: none !important;
         width: 100% !important;
+        margin-bottom: -50px !important; /* ดึงขอบล่างขึ้นเพื่อถมพื้นที่ทับโลโก้ดั้งเดิม */
     }
     </style>
 """, unsafe_allow_html=True)
@@ -337,5 +347,5 @@ web_content = """
 # ==========================================
 # 3. STREAMLIT HTML RENDER CONTAINER
 # ==========================================
-# ปรับความสูงเฟรมรองรับเนื้อหาแบบไม่มีโลโก้กวนใจ และเปิด scrolling เผื่อมือถือรุ่นเก่าจอเล็ก
-st.components.v1.html(web_content, height=1150, scrolling=True)
+# ตั้งค่าความสูงให้พอดี และเปิดระบบ Scrolling เผื่อหน้าจอมือถือเล็กพิเศษ
+st.components.v1.html(web_content, height=1140, scrolling=True)
